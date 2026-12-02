@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="format-detection" content="telephone=no">
 <title>كم باقي على الراتب؟ | الرواتب والذهب والإجازات</title>
-<meta name="description" content="كم باقي على الراتب وحساب المواطن والتقاعد؟ أسعار الذهب والفضة مباشرة بالريال، ومواعيد الإجازات ورمضان والأعياد، وحاسبة العمر ونهاية الخدمة وتحويل التاريخ.">
+<meta name="description" content="كم باقي على الراتب وحساب المواطن والتقاعد والضمان والدعم السكني وحافز وساند والتأهيل الشامل ومكافآت الطلاب؟ أسعار الذهب والفضة مباشرة بالريال، ومواعيد الإجازات ورمضان والأعياد، وحاسبة العمر ونهاية الخدمة وتحويل التاريخ.">
 <link rel="canonical" href="https://millionfilters.com/nature.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
@@ -19,6 +19,8 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"متى ينزل راتب موظفي الدولة؟","acceptedAnswer":{"@type":"Answer","text":"يوم 27 من كل شهر ميلادي. إذا وافق الجمعة يُصرف الخميس قبله، وإذا وافق السبت يُصرف الأحد بعده."}},
 {"@type":"Question","name":"متى ينزل حساب المواطن؟","acceptedAnswer":{"@type":"Answer","text":"يوم 10 من كل شهر ميلادي، وقد يُقدَّم أو يؤجَّل إذا وافق عطلة."}},
+{"@type":"Question","name":"متى ينزل الدعم السكني؟","acceptedAnswer":{"@type":"Answer","text":"يوم 24 من كل شهر ميلادي، وإذا وافق الجمعة أو السبت يُودَع يوم الأحد بعده."}},
+{"@type":"Question","name":"متى ينزل حافز؟","acceptedAnswer":{"@type":"Answer","text":"يوم 5 من كل شهر ميلادي، ويُنقل إلى أقرب يوم عمل إذا وافق عطلة."}},
 {"@type":"Question","name":"متى ينزل معاش التقاعد والضمان المطور؟","acceptedAnswer":{"@type":"Answer","text":"اليوم الأول من كل شهر ميلادي، وإذا وافق الجمعة يُصرف الخميس قبله."}}
 ]}
 </script>
@@ -259,6 +261,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <li><b>رواتب موظفي الدولة</b><span>يوم 27 ميلادي. إذا وافق الجمعة يُصرف الخميس قبله، وإذا وافق السبت يُصرف الأحد بعده.</span></li>
       <li><b>التقاعد والتأمينات والضمان المطور</b><span>أول كل شهر ميلادي بنفس قاعدة الجمعة والسبت.</span></li>
       <li><b>حساب المواطن</b><span>يوم 10 من كل شهر ميلادي، وقد يتغير إذا وافق عطلة.</span></li>
+      <li><b>الدعم السكني</b><span>يوم 24 ميلادي، وإذا وافق الجمعة أو السبت يُودَع الأحد.</span></li>
+      <li><b>حافز والتأهيل الشامل ومكافآت الطلاب وساند</b><span>حافز يوم 5، والتأهيل الشامل يوم 26، ومكافآت الطلاب يوم 27، وساند أول الشهر، ويُنقل الموعد إلى أقرب يوم عمل إذا وافق عطلة.</span></li>
       <li><b>رمضان والأعياد</b><span>تقديرية حسب تقويم أم القرى، والإعلان الرسمي بالرؤية.</span></li>
       <li><b>الإجازات الدراسية</b><span>حسب التقويم الدراسي المعتمد للعام 1448هـ.</span></li>
     </ul>
@@ -280,7 +284,8 @@ const H = 36e5, D = 24 * H;
 const rNow = () => new Date(Date.now() + 3 * H);
 const at = (y, m, d) => Date.UTC(y, m, d) - 3 * H;
 const shift = (y, m, d) => { const w = new Date(Date.UTC(y, m, d)).getUTCDay(); return w === 5 ? [y, m, d - 1] : w === 6 ? [y, m, d + 1] : [y, m, d]; };
-const monthly = day => { const n = rNow(), y = n.getUTCFullYear(), m = n.getUTCMonth(); return [-1, 0, 1, 2].map(k => at(...shift(y, m + k, day))); };
+const shiftSun = (y, m, d) => { const w = new Date(Date.UTC(y, m, d)).getUTCDay(); return w === 5 ? [y, m, d + 2] : w === 6 ? [y, m, d + 1] : [y, m, d]; };
+const monthly = (day, sh = shift) => { const n = rNow(), y = n.getUTCFullYear(), m = n.getUTCMonth(); return [-1, 0, 1, 2].map(k => at(...sh(y, m + k, day))); };
 const yearly = (m, d) => { const y = rNow().getUTCFullYear(); return [y - 1, y, y + 1].map(Y => at(Y, m, d)); };
 const fixed = a => a.map(s => { const [y, m, d] = s.split('-').map(Number); return at(y, m - 1, d); });
 const save = (k, v) => { try { localStorage.setItem('kb-' + k, v); } catch (e) {} };
@@ -296,6 +301,11 @@ const EV = [
   {g:'money', id:'citizen', name:'حساب المواطن', short:'حساب المواطن', dates:() => monthly(10), note:'يوم 10 من كل شهر ميلادي، وقد يتغير إذا وافق عطلة.'},
   {g:'money', id:'pension', name:'معاش التقاعد والتأمينات', short:'معاش التقاعد', dates:() => monthly(1), note:'أول كل شهر ميلادي، وإذا وافق الجمعة يُصرف الخميس.'},
   {g:'money', id:'daman', name:'الضمان الاجتماعي المطور', short:'الضمان المطور', dates:() => monthly(1), note:'أول كل شهر ميلادي، وتُعلن نتائج الأهلية قبله في يوم 27.'},
+  {g:'money', id:'sakani', name:'الدعم السكني (سكني)', short:'الدعم السكني', dates:() => monthly(24, shiftSun), note:'يوم 24 من كل شهر ميلادي، وإذا وافق الجمعة أو السبت يُودَع يوم الأحد بعده.'},
+  {g:'money', id:'students', name:'مكافآت الطلاب الجامعيين', short:'مكافأة الطلاب', dates:() => monthly(27), note:'يوم 27 من كل شهر ميلادي في أغلب الجامعات، وقد يختلف قليلًا من جامعة لأخرى.'},
+  {g:'money', id:'rehab', name:'التأهيل الشامل', short:'التأهيل الشامل', dates:() => monthly(26), note:'يوم 26 من كل شهر ميلادي، ويُنقل إلى أقرب يوم عمل إذا وافق عطلة.'},
+  {g:'money', id:'hafiz', name:'حافز (إعانة البحث عن عمل)', short:'حافز', dates:() => monthly(5), note:'يوم 5 من كل شهر ميلادي، ويُنقل إلى أقرب يوم عمل إذا وافق عطلة.'},
+  {g:'money', id:'saned', name:'ساند (التعطل عن العمل)', short:'ساند', dates:() => monthly(1), note:'أول كل شهر ميلادي، وإذا وافق الجمعة يُصرف الخميس.'},
   {g:'hol', id:'midyear', name:'إجازة منتصف العام الدراسي', short:'إجازة منتصف العام', dates:() => fixed(['2027-01-07']), note:'تبدأ الخميس 7 يناير 2027، والعودة الأحد 17 يناير.'},
   {g:'hol', id:'ramadan', name:'شهر رمضان المبارك', short:'رمضان', dates:() => fixed(['2027-02-08','2028-01-28']), note:'تاريخ تقديري حسب تقويم أم القرى، والإعلان الرسمي بالرؤية.', approx:1},
   {g:'hol', id:'founding', name:'يوم التأسيس', short:'يوم التأسيس', dates:() => yearly(1, 22), note:'22 فبراير من كل عام.'},
